@@ -1,26 +1,39 @@
-# Martingale square function in $L^4$: the sharp constant $(1+\sqrt2)^2$
+# The sharp martingale square-function inequality in $L^4$
 
-A complete Lean 4 / Mathlib formalization, with an informal proof, of the following inequality and the optimality of its constant.
+For real discrete-time martingales, the smallest constant in $\|S_n\|_4\le K\|X_n\|_4$ is **$K=\sqrt{1+\sqrt 2}$**. This repository proves both the inequality and sharpness in Lean 4.
+
+[Theorem in Lean](P4/Final.lean) · [Detailed informal proof](PROOF.md) · [Build instructions](#verifying)
 
 ## The problem
 
 Let $(X_j)_{j\ge0}$ be a real martingale on a probability space $(\Omega,\mathcal A,\mathbb P)$ with respect to any filtration $(\mathcal F_j)$. Write $d_j=X_j-X_{j-1}$ for the increments and
-$$T_n \;=\; X_0^2+\sum_{j=1}^{n} d_j^2$$
-for the (squared) square function. The question is the best constant $C$ in
-$$\mathbb E\,T_n^2 \;\le\; C\,\mathbb E\,X_n^4 .$$
+
+$$
+T_n \;=\; X_0^2+\sum_{j=1}^{n} d_j^2
+$$
+
+for the squared square function, so $S_n=\sqrt{T_n}$. The question is the best constant $C$ in
+
+$$
+\mathbb E\,T_n^2 \;\le\; C\,\mathbb E\,X_n^4 .
+$$
 
 ## Statement
 
 **Theorem.** For every martingale with $X_n\in L^4$,
-$$\boxed{\;\mathbb E\,T_n^2\;\le\;(1+\sqrt2)^2\,\mathbb E\,X_n^4\;},\qquad (1+\sqrt2)^2=3+2\sqrt2 .$$
+
+$$
+\boxed{\;\mathbb E\,T_n^2\;\le\;(1+\sqrt2)^2\,\mathbb E\,X_n^4\;},\qquad (1+\sqrt2)^2=3+2\sqrt2 .
+$$
+
 The constant is sharp. For every $C<(1+\sqrt2)^2$ there is a martingale $X$ on a finite probability space with $X_0=0$ and $\mathbb E\,T_N^2>C\,\mathbb E\,X_N^4$.
 
-No symmetry is assumed on the increments. The upper bound holds for arbitrary martingales, so the jumps may be asymmetric and of any size. The extremal examples use exactly such jumps: a small upward step of size $hx$ taken with probability $\frac{2}{2+h}$, and a rare reversal $x\mapsto -x$ (a jump of $-2x$) taken with probability $\frac{h}{2+h}$.
+No symmetry is assumed on the increments. The upper bound holds for arbitrary martingales, so the jumps may be asymmetric and of any size. The extremal examples use exactly such jumps: a small outward step $x\mapsto (1+h)x$ taken with probability $\frac{2}{2+h}$, and a rare reversal $x\mapsto -x$ (a jump of $-2x$) taken with probability $\frac{h}{2+h}$.
 
 ## Intuition
 
-* **Upper bound.** Find a quadratic "potential" $U(x,t)=t^2-2tx^2-x^4$ in the pair $(X_j,T_j)$ that is a supermartingale along the process. One exact identity shows its drift is the sum of a term with conditional mean zero and a nonpositive term. A second identity, $\big(1+\tfrac1{\sqrt2}\big)U-(t^2-c^2x^4)=\tfrac1{\sqrt2}(t-cx^2)^2$ with $c=1+\sqrt2$, turns $\mathbb E\,U\le0$ into the inequality.
-* **Sharpness.** The constant could only be attained if $T_n\approx cX_n^2$ at the end. The construction pushes the process to this ratio. It moves up in tiny steps and flips sign occasionally. Each flip costs a lot in $T$ and almost nothing in the ratio. The process stops (freezes) once $T$ has overtaken $cX^2$ by the right margin. The delicate point is showing that the fourth moment can be made arbitrarily large, so that the fixed starting contribution is negligible in the ratio.
+* **Upper bound.** Use the potential $U(x,t)=t^2-2tx^2-x^4$ which is quadratic in $t$ and $x^2$. Evaluated at $(X_j,T_j)$, it is a supermartingale. One exact identity shows its drift is the sum of a term with conditional mean zero and a nonpositive term. A second identity, $\big(1+\tfrac1{\sqrt2}\big)U-(t^2-c^2x^4)=\tfrac1{\sqrt2}(t-cx^2)^2$ with $c=1+\sqrt2$, turns $\mathbb E\,U\le0$ into the inequality.
+* **Sharpness.** The two squares in the proof suggest how to make the inequality nearly tight. A sign flip makes the one-step loss vanish, but it increases $T/X^2$ by four. Between flips, small outward steps bring that ratio back down. We freeze the process when the ratio first falls below a threshold close to $1+\sqrt2$. The key is to prove that the fourth moment grows without bound, making the cost of entering this regime negligible.
 
 ## Informal proof
 
@@ -29,23 +42,34 @@ Throughout $c=1+\sqrt2$. A fully detailed version with every computation is in [
 ### Upper bound
 
 Since $X_j=\mathbb E[X_n\mid\mathcal F_j]$, Jensen gives $X_j\in L^4$ for all $j\le n$, so $T_j\in L^2$. Put $U(x,t)=t^2-2tx^2-x^4$. Direct expansion gives, for all reals $x,t,d$,
-$$U(x+d,t+d^2)-U(x,t)=-4x(t+x^2)\,d-2d^2(2x+d)^2 .$$
+
+$$
+U(x+d,t+d^2)-U(x,t)=-4x(t+x^2)\,d-2d^2(2x+d)^2 .
+$$
+
 Apply this with $x=X_{j-1}$, $t=T_{j-1}$, $d=d_j$. The factor $X_{j-1}(T_{j-1}+X_{j-1}^2)$ is $\mathcal F_{j-1}$-measurable and in $L^{4/3}$, while $d_j\in L^4$ has zero conditional mean. So the first term has expectation $0$ and the second is $\le0$. Hence $\mathbb E\,U(X_n,T_n)\le \mathbb E\,U(X_0,X_0^2)=-2\mathbb E X_0^4\le0$. Finally
-$$\mathbb E\big[T_n^2-c^2X_n^4\big]=\Big(1+\tfrac1{\sqrt2}\Big)\mathbb E\,U(X_n,T_n)-\tfrac1{\sqrt2}\,\mathbb E\,(T_n-cX_n^2)^2\le0 .$$
+
+$$
+\mathbb E\big[T_n^2-c^2X_n^4\big]=\Big(1+\tfrac1{\sqrt2}\Big)\mathbb E\,U(X_n,T_n)-\tfrac1{\sqrt2}\,\mathbb E\,(T_n-cX_n^2)^2\le0 .
+$$
 
 ### Sharpness
 
-Fix a small $h>0$. Consider the Markov dynamics on states $(x,t)$ (current value, current $T$):
-$$\text{up: }(x,t)\to\big((1+h)x,\ t+h^2x^2\big)\ \text{w.p. }\tfrac2{2+h},\qquad
-\text{flip: }(x,t)\to\big(-x,\ t+4x^2\big)\ \text{w.p. }\tfrac h{2+h}.$$
+Fix $0<h<1/4$. Consider the Markov dynamics on states $(x,t)$ (current value, current $T$):
+
+$$
+\text{up: }(x,t)\to\big((1+h)x,\ t+h^2x^2\big)\ \text{w.p. }\tfrac2{2+h},\qquad
+\text{flip: }(x,t)\to\big(-x,\ t+4x^2\big)\ \text{w.p. }\tfrac h{2+h}.
+$$
+
 The first coordinate is a martingale. Set $\delta=\frac{2h(2+h)}{2+2h+h^2}$, $b=1+\sqrt{2-\delta}$ and $a=b/(1+h)^2$, so $a\to c$ as $h\to0$. Declare a state *frozen* if $t\le bx^2$ and *active* otherwise, and stop moving at frozen states.
 
-Two exact computations drive everything.
+Start the subtree at $(x_0,5)$ with $|x_0|=1$. Two facts control its evolution.
 
-1. The modified potential $V=U+\delta x^4$ is a **martingale** on active states, because $\mathbb E[x'^4]-x^4=kx^4$ with $\delta k=4h^2(2+h)$, which cancels the drift $-4h^2(2+h)x^4$ of $U$. On frozen states $V\le0$ (a quadratic in $t/x^2$ with negative smaller root), and always $\tfrac12t^2-3x^4\le V\le t^2$.
+1. The modified potential $V=U+\delta x^4$ is a **martingale** on active states, because $\mathbb E[x'^4]-x^4=kx^4$ with $k=2((1+h)^4-1)/(2+h)$ and $\delta k=4h^2(2+h)$, which cancels the drift $-4h^2(2+h)x^4$ of $U$. On frozen states $V\le0$ (a quadratic in $t/x^2$ with negative smaller root), and always $\tfrac12t^2-3x^4\le V\le t^2$.
 2. Every state reached has $t\ge ax^2$. A node becomes frozen only by moving from an active parent with $t>bx^2$, and one step of the dynamics loses at most the factor $(1+h)^2$ in this comparison. Therefore $T\ge aX^2$ and $\mathbb E\,T_n^2\ge a^2\,\mathbb E X_n^4$ along the whole process.
 
-**Unboundedness of $\mathbb E X_n^4$.** Start from $(x_0,5)$ with $|x_0|=1$ and let $F_n=\mathbb E X_n^4$, $G_n=\mathbb E T_n^2$ and $A_n=\{\text{depth-}n\text{ node active}\}$. Then $F_n$ and $G_n$ are nondecreasing, because $T_n$ only grows and $F_{n+1}-F_n=k\,\mathbb E[\mathbf 1_{A_n}X_n^4]\ge0$. Suppose $F_n$ stayed bounded. We derive a contradiction in three steps, using only bounded monotone sequences.
+**Unboundedness of $\mathbb E X_n^4$.** Let $F_n=\mathbb E X_n^4$, $G_n=\mathbb E T_n^2$ and $A_n=\{\text{depth-}n\text{ node active}\}$. Then $F_n$ and $G_n$ are nondecreasing, because $T_n$ only grows and $F_{n+1}-F_n=k\,\mathbb E[\mathbf 1_{A_n}X_n^4]\ge0$. Suppose $F_n$ stayed bounded. We derive a contradiction in three steps, using only bounded monotone sequences.
 
 * The series $\sum_n k\,\mathbb E[\mathbf 1_{A_n}X_n^4]$ converges. Since $|X_n|\ge1$, this gives $\mathbb P(A_n)\to0$.
 * The bound $14+\delta=\mathbb E V\ge\tfrac12G_n-3F_n$ shows $G_n$ is bounded, so $G_n\uparrow G_\infty<\infty$.
@@ -54,7 +78,11 @@ Two exact computations drive everything.
 So $F_n\to\infty$. (No optional stopping and no infinite tree are used. Everything lives on finite trees, which is what the formalization needs.)
 
 **Conclusion.** Attach this subtree, run for $n$ steps, to a short fixed prefix ($X_0=0$, $X_1=\pm1$, then $X_2\in\{-X_1,3X_1\}$ with probability $\tfrac12$ each, $T_2=5$, with the $3X_1$ branch frozen). Then
-$$\frac{\mathbb E\,T^2}{\mathbb E\,X^4}=\frac{25+G_n}{81+F_n}\ge\frac{25+a^2F_n}{81+F_n}\xrightarrow[n\to\infty]{}a^2 .$$
+
+$$
+\frac{\mathbb E\,T^2}{\mathbb E\,X^4}=\frac{25+G_n}{81+F_n}\ge\frac{25+a^2F_n}{81+F_n}\xrightarrow[n\to\infty]{}a^2 .
+$$
+
 Letting $h\downarrow0$ gives $a\to1+\sqrt2$, so no constant below $(1+\sqrt2)^2$ works.
 
 ## The Lean formalization
