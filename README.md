@@ -6,25 +6,25 @@ For real discrete-time martingales, the smallest constant in $`\|S_n\|_4\le K\|X
 
 ## The problem
 
-Let $`(X_j)_{j\ge0}`$ be a real martingale on a probability space $`(\Omega,\mathcal A,\mathbb P)`$ with respect to any filtration $`(\mathcal F_j)`$. Write $`d_j=X_j-X_{j-1}`$ for the increments and
+Let $`(X_j)_{j\ge0}`$ be a real martingale on a probability space $`(\Omega,\mathcal A,\mathbb P)`$ with respect to any filtration $`(\mathcal F_j)`$. Write $`d_j=X_j-X_{j-1}`$ for the increments. Define the accumulated squared increments, including the initial value, by
 
-$$
-T_n \;=\; X_0^2+\sum_{j=1}^{n} d_j^2
-$$
+```math
+T_n := X_0^2 + \sum_{j=1}^{n} d_j^2.
+```
 
-for the squared square function, so $`S_n=\sqrt{T_n}`$. The question is the best constant $`C`$ in
+The martingale square function is $`S_n=\sqrt{T_n}`$. The question is the best constant $`C`$ in
 
-$$
-\mathbb E\,T_n^2 \;\le\; C\,\mathbb E\,X_n^4 .
-$$
+```math
+\mathbb E T_n^2  \le  C \mathbb E X_n^4 .
+```
 
 ## Statement
 
 **Theorem.** For every martingale with $`X_n\in L^4`$,
 
-$$
-\boxed{\;\mathbb E\,T_n^2\;\le\;(1+\sqrt2)^2\,\mathbb E\,X_n^4\;},\qquad (1+\sqrt2)^2=3+2\sqrt2 .
-$$
+```math
+\boxed{ \mathbb E T_n^2 \le (1+\sqrt2)^2 \mathbb E X_n^4 },\qquad (1+\sqrt2)^2=3+2\sqrt2 .
+```
 
 The constant is sharp. For every $`C<(1+\sqrt2)^2`$ there is a martingale $`X`$ on a finite probability space with $`X_0=0`$ and $`\mathbb E\,T_N^2>C\,\mathbb E\,X_N^4`$.
 
@@ -43,24 +43,24 @@ Throughout $`c=1+\sqrt2`$. A fully detailed version with every computation is in
 
 Since $`X_j=\mathbb E[X_n\mid\mathcal F_j]`$, Jensen gives $`X_j\in L^4`$ for all $`j\le n`$, so $`T_j\in L^2`$. Put $`U(x,t)=t^2-2tx^2-x^4`$. Direct expansion gives, for all reals $`x,t,d`$,
 
-$$
-U(x+d,t+d^2)-U(x,t)=-4x(t+x^2)\,d-2d^2(2x+d)^2 .
-$$
+```math
+U(x+d,t+d^2)-U(x,t)=-4x(t+x^2) d-2d^2(2x+d)^2 .
+```
 
 Apply this with $`x=X_{j-1}`$, $`t=T_{j-1}`$, $`d=d_j`$. The factor $`X_{j-1}(T_{j-1}+X_{j-1}^2)`$ is $`\mathcal F_{j-1}`$-measurable and in $`L^{4/3}`$, while $`d_j\in L^4`$ has zero conditional mean. So the first term has expectation $`0`$ and the second is $`\le0`$. Hence $`\mathbb E\,U(X_n,T_n)\le \mathbb E\,U(X_0,X_0^2)=-2\mathbb E X_0^4\le0`$. Finally
 
-$$
-\mathbb E\big[T_n^2-c^2X_n^4\big]=\Big(1+\tfrac1{\sqrt2}\Big)\mathbb E\,U(X_n,T_n)-\tfrac1{\sqrt2}\,\mathbb E\,(T_n-cX_n^2)^2\le0 .
-$$
+```math
+\mathbb E\big[T_n^2-c^2X_n^4\big]=\Big(1+\tfrac1{\sqrt2}\Big)\mathbb E U(X_n,T_n)-\tfrac1{\sqrt2} \mathbb E (T_n-cX_n^2)^2\le0 .
+```
 
 ### Sharpness
 
 Fix $`0<h<1/4`$. Consider the Markov dynamics on states $`(x,t)`$ (current value, current $`T`$):
 
-$$
+```math
 \text{up: }(x,t)\to\big((1+h)x,\ t+h^2x^2\big)\ \text{w.p. }\tfrac2{2+h},\qquad
 \text{flip: }(x,t)\to\big(-x,\ t+4x^2\big)\ \text{w.p. }\tfrac h{2+h}.
-$$
+```
 
 The first coordinate is a martingale. Set $`\delta=\frac{2h(2+h)}{2+2h+h^2}`$, $`b=1+\sqrt{2-\delta}`$ and $`a=b/(1+h)^2`$, so $`a\to c`$ as $`h\to0`$. Declare a state *frozen* if $`t\le bx^2`$ and *active* otherwise, and stop moving at frozen states.
 
@@ -79,9 +79,9 @@ So $`F_n\to\infty`$. (No optional stopping and no infinite tree are used. Everyt
 
 **Conclusion.** Attach this subtree, run for $`n`$ steps, to a short fixed prefix ($`X_0=0`$, $`X_1=\pm1`$, then $`X_2\in\{-X_1,3X_1\}`$ with probability $`\tfrac12`$ each, $`T_2=5`$, with the $`3X_1`$ branch frozen). Then
 
-$$
-\frac{\mathbb E\,T^2}{\mathbb E\,X^4}=\frac{25+G_n}{81+F_n}\ge\frac{25+a^2F_n}{81+F_n}\xrightarrow[n\to\infty]{}a^2 .
-$$
+```math
+\frac{\mathbb E T^2}{\mathbb E X^4}=\frac{25+G_n}{81+F_n}\ge\frac{25+a^2F_n}{81+F_n}\xrightarrow[n\to\infty]{}a^2 .
+```
 
 Letting $`h\downarrow0`$ gives $`a\to1+\sqrt2`$, so no constant below $`(1+\sqrt2)^2`$ works.
 
